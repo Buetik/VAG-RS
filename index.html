@@ -14,12 +14,24 @@
   }
   * {margin:0;padding:0;box-sizing:border-box;font-family:'Montserrat',sans-serif;}
   body {background:var(--light);color:var(--dark);line-height:1.6;}
-  header {background:var(--dark);color:white;text-align:center;padding:2rem 1rem;}
-  header h1 {font-size:2rem;font-weight:700;}
-  header p {margin:0.5rem 0 1rem;color:#ccc;}
+  /* Фиксированная шапка */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 1rem 1rem;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  header h1 {font-size:1.5rem;font-weight:700;}
+  header p {margin:0.3rem 0 0.8rem;color:#ccc;font-size:0.9rem;}
   .call-btn {display:inline-block;background:var(--primary);color:white;
-    padding:0.7rem 1.4rem;border-radius:30px;text-decoration:none;font-weight:600;transition:0.3s;}
+    padding:0.6rem 1.2rem;border-radius:30px;text-decoration:none;font-weight:600;transition:0.3s;}
   .call-btn:hover {background:#d62839;}
+  /* Отступ сверху для контента */
+  main {padding-top: 120px;}
   section {padding:3rem 1rem;max-width:1100px;margin:auto;}
   section h2 {text-align:center;margin-bottom:2rem;font-size:1.8rem;font-weight:700;}
   .services-container,.prices-container {
@@ -68,6 +80,7 @@
   <a href="tel:+79215916739" class="call-btn">📞 Позвонить</a>
 </header>
 
+<main>
 <section>
   <h2>Наши услуги</h2>
   <div class="services-container">
@@ -127,43 +140,7 @@
     <a href="tel:+79215916739" class="call-btn">Позвонить</a>
   </div>
 </section>
-
-<section>
-  <h2>Отзывы клиентов</h2>
-  <div class="slider">
-    <div class="slider-track">
-      <div class="testimonial">
-        <p>Всем, доброго дня! Обратился в данный сервис уже не первый раз! ... Огромное спасибо и респект!!! 🤝</p>
-        <div class="testimonial-author">Антон Петренко</div>
-      </div>
-      <div class="testimonial">
-        <p>Всем советую. Механики знают что делают. Нашли и устранили в срок.</p>
-        <div class="testimonial-author">Дмитрий Дырин</div>
-      </div>
-      <div class="testimonial">
-        <p>Являюсь постоянным клиентом данного сервиса... Очень приятный ценник)</p>
-        <div class="testimonial-author">Роман Монахов</div>
-      </div>
-      <div class="testimonial">
-        <p>Отличный сервис! Сделали все, что просила... Спасибо от меня и мафынки ❤</p>
-        <div class="testimonial-author">Наталия Дмитриева</div>
-      </div>
-    </div>
-    <button class="slider-btn prev">‹</button>
-    <button class="slider-btn next">›</button>
-  </div>
-</section>
-
-<section>
-  <h2>Обратная связь</h2>
-  <form id="contactForm">
-    <input type="text" name="name" placeholder="Ваше имя" required>
-    <input type="tel" name="phone" placeholder="Телефон" required>
-    <textarea name="message" rows="4" placeholder="Сообщение" required></textarea>
-    <button type="submit">Отправить в Telegram</button>
-    <p id="formResult"></p>
-  </form>
-</section>
+</main>
 
 <footer>
   <p>Знаем все слабые места Вашего автомобиля и устраняем не только поломку, но и причину ее возникновения!</p>
@@ -171,14 +148,14 @@
 </footer>
 
 <script>
-  // Яндекс карта
+  // Яндекс карта (новые координаты)
   ymaps.ready(init);
   function init() {
     var map = new ymaps.Map("map", {
-      center: [59.932, 30.437],
-      zoom: 14
+      center: [59.946301, 30.432850],
+      zoom: 15
     });
-    map.geoObjects.add(new ymaps.Placemark([59.932, 30.437], {
+    map.geoObjects.add(new ymaps.Placemark([59.946301, 30.432850], {
       balloonContent: 'VAG Автосервис RS'
     }));
   }
@@ -195,17 +172,19 @@
   // Слайдер отзывов
   const track = document.querySelector('.slider-track');
   const slides = document.querySelectorAll('.testimonial');
-  let index = 0;
-  function showSlide(i){
-    track.style.transform = `translateX(-${i*100}%)`;
+  if(track && slides.length>0){
+    let index = 0;
+    function showSlide(i){
+      track.style.transform = `translateX(-${i*100}%)`;
+    }
+    document.querySelector('.next')?.addEventListener('click',()=>{
+      index=(index+1)%slides.length;showSlide(index);
+    });
+    document.querySelector('.prev')?.addEventListener('click',()=>{
+      index=(index-1+slides.length)%slides.length;showSlide(index);
+    });
+    setInterval(()=>{index=(index+1)%slides.length;showSlide(index);},5000);
   }
-  document.querySelector('.next').addEventListener('click',()=>{
-    index=(index+1)%slides.length;showSlide(index);
-  });
-  document.querySelector('.prev').addEventListener('click',()=>{
-    index=(index-1+slides.length)%slides.length;showSlide(index);
-  });
-  setInterval(()=>{index=(index+1)%slides.length;showSlide(index);},5000);
 </script>
 </body>
 </html>
