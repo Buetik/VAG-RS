@@ -4,120 +4,208 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VAG Автосервис RS | Санкт-Петербург</title>
-<link rel="stylesheet" href="style.css">
-<script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" type="text/javascript"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #e63946;
+    --dark: #1d1d1d;
+    --light: #f8f9fa;
+    --gray: #6c757d;
+  }
+  * {margin:0;padding:0;box-sizing:border-box;font-family:'Montserrat',sans-serif;}
+  body {background:var(--light);color:var(--dark);line-height:1.6;}
+  header {background:var(--dark);color:white;text-align:center;padding:2rem 1rem;}
+  header h1 {font-size:2rem;font-weight:700;}
+  header p {margin:0.5rem 0 1rem;color:#ccc;}
+  .call-btn {display:inline-block;background:var(--primary);color:white;
+    padding:0.7rem 1.4rem;border-radius:30px;text-decoration:none;font-weight:600;transition:0.3s;}
+  .call-btn:hover {background:#d62839;}
+  section {padding:3rem 1rem;max-width:1100px;margin:auto;}
+  section h2 {text-align:center;margin-bottom:2rem;font-size:1.8rem;font-weight:700;}
+  .services-container,.prices-container {
+    display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  }
+  .service-box,.price-box {
+    background:white;padding:1.2rem;border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);text-align:center;font-weight:500;
+    transition:transform 0.3s,opacity 0.6s ease-out;
+    opacity:0;transform:translateY(40px);
+  }
+  .service-box.show,.price-box.show {opacity:1;transform:translateY(0);}
+  .contact-info {margin-top:1.5rem;text-align:center;}
+  #map {width:100%;height:300px;border-radius:12px;margin-bottom:1rem;}
+  /* Слайдер */
+  .slider {position:relative;overflow:hidden;max-width:700px;margin:auto;}
+  .slider-track {display:flex;transition:transform 0.6s ease;}
+  .testimonial {
+    min-width:100%;flex-shrink:0;background:white;padding:1.5rem;border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);margin:0 0.5rem;
+  }
+  .testimonial-author {margin-top:0.5rem;font-weight:600;color:var(--primary);}
+  .slider-btn {
+    position:absolute;top:50%;transform:translateY(-50%);
+    background:var(--primary);color:white;border:none;border-radius:50%;
+    width:40px;height:40px;cursor:pointer;opacity:0.8;transition:0.3s;
+  }
+  .slider-btn:hover {opacity:1;}
+  .prev {left:-50px;} .next {right:-50px;}
+  form {display:flex;flex-direction:column;gap:1rem;max-width:500px;margin:auto;}
+  form input,form textarea {
+    padding:0.8rem;border:1px solid #ddd;border-radius:8px;font-size:1rem;
+  }
+  form button {background:var(--primary);color:white;padding:0.9rem;border:none;
+    border-radius:30px;font-size:1rem;font-weight:600;cursor:pointer;transition:0.3s;}
+  form button:hover {background:#d62839;}
+  footer {background:var(--dark);color:#ccc;text-align:center;padding:1.5rem;margin-top:2rem;font-size:0.9rem;}
+</style>
+<script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
 </head>
 <body>
 
 <header>
   <h1>VAG Автосервис «RS»</h1>
-  <p>Специализированный сервис для обслуживания и ремонта авто VAG Group (Audi, Volkswagen, Skoda)</p>
+  <p>Сервис и ремонт автомобилей VAG Group (Audi, Volkswagen, Skoda)</p>
   <a href="tel:+79215916739" class="call-btn">📞 Позвонить</a>
 </header>
 
 <section>
   <h2>Наши услуги</h2>
   <div class="services-container">
-    <div class="service-box"><p>Техническое обслуживание</p></div>
-    <div class="service-box"><p>Диагностика автомобиля</p></div>
-    <div class="service-box"><p>Эндоскопия ДВС</p></div>
-    <div class="service-box"><p>Компьютерная диагностика</p></div>
-    <div class="service-box"><p>Установка дополнительного оборудования</p></div>
-    <div class="service-box"><p>Устранение повышенного расхода масла</p></div>
-    <div class="service-box"><p>Ремонт мехатроника</p></div>
-    <div class="service-box"><p>Замена сцепления МКПП/DSG</p></div>
-    <div class="service-box"><p>Ремонт двигателей</p></div>
-    <div class="service-box"><p>Замена ремня/цепи ГРМ</p></div>
-    <div class="service-box"><p>Ремонт радиатора печки</p></div>
-    <div class="service-box"><p>Мойка радиатора со снятием</p></div>
-    <div class="service-box"><p>Ремонт подвески</p></div>
-    <div class="service-box"><p>Ремонт пневмоподвески</p></div>
-    <div class="service-box"><p>Ремонт тормозной системы</p></div>
-    <div class="service-box"><p>Ремонт системы охлаждения</p></div>
-    <div class="service-box"><p>Промывка топливных форсунок</p></div>
-    <div class="service-box"><p>Ремонт и обслуживание кондиционера</p></div>
+    <div class="service-box">Техническое обслуживание</div>
+    <div class="service-box">Диагностика автомобиля</div>
+    <div class="service-box">Эндоскопия ДВС</div>
+    <div class="service-box">Компьютерная диагностика</div>
+    <div class="service-box">Установка дополнительного оборудования</div>
+    <div class="service-box">Устранение повышенного расхода масла</div>
+    <div class="service-box">Ремонт мехатроника</div>
+    <div class="service-box">Замена сцепления МКПП/DSG</div>
+    <div class="service-box">Ремонт двигателей</div>
+    <div class="service-box">Замена ремня/цепи ГРМ</div>
+    <div class="service-box">Ремонт радиатора печки</div>
+    <div class="service-box">Мойка радиатора со снятием</div>
+    <div class="service-box">Ремонт подвески</div>
+    <div class="service-box">Ремонт пневмоподвески</div>
+    <div class="service-box">Ремонт тормозной системы</div>
+    <div class="service-box">Ремонт системы охлаждения</div>
+    <div class="service-box">Промывка топливных форсунок</div>
+    <div class="service-box">Ремонт и обслуживание кондиционера</div>
   </div>
 </section>
 
 <section>
-<h2>Специалисты «RS»</h2>
- <div class="service-box"><p>Не навязывают ненужный ремонт</p></div>
- <div class="service-box"><p>Всегда заранее согласовывают работу и стоимость запчастей</p></div>
- <div class="service-box"><p>Опыт от 10+ лет с авто группы VAG</p></div>
-<p>В нашем автосервисе Вам всегда рады! Добро пожаловать в семью VAG RS 🤝</p>
+  <h2>Специалисты «RS»</h2>
+  <div class="services-container">
+    <div class="service-box">Не навязываем лишний ремонт</div>
+    <div class="service-box">Согласовываем стоимость заранее</div>
+    <div class="service-box">Опыт работы с VAG более 10 лет</div>
+  </div>
+  <p style="text-align:center;margin-top:1rem;">Добро пожаловать в семью VAG RS 🤝</p>
 </section>
 
 <section>
-<h2>Примеры цен</h2>
-<div class="prices-container">
-  <div class="price-box">Замена тормозных дисков и колодок — от 3 400 руб.</div>
-  <div class="price-box">Осмотр перед покупкой — от 2 000 руб.</div>
-  <div class="price-box">Замена ремня ГРМ — от 12 000 руб.</div>
-  <div class="price-box">Замена цепей ГРМ — от 16 000 руб.</div>
-  <div class="price-box">Регламентное ТО — от 3 000 руб.</div>
-  <div class="price-box">Эндоскопия ДВС — от 4 000 руб.</div>
-  <div class="price-box">Компьютерная диагностика — от 1 000 руб.</div>
-</div>
+  <h2>Примеры цен</h2>
+  <div class="prices-container">
+    <div class="price-box">Замена тормозных дисков и колодок — от 3 400 ₽</div>
+    <div class="price-box">Осмотр перед покупкой — от 2 000 ₽</div>
+    <div class="price-box">Замена ремня ГРМ — от 12 000 ₽</div>
+    <div class="price-box">Замена цепей ГРМ — от 16 000 ₽</div>
+    <div class="price-box">Регламентное ТО — от 3 000 ₽</div>
+    <div class="price-box">Эндоскопия ДВС — от 4 000 ₽</div>
+    <div class="price-box">Компьютерная диагностика — от 1 000 ₽</div>
+  </div>
 </section>
 
 <section>
-<h2>Контакты и карта</h2>
-<div id="map"></div>
-<div class="contact-info">
-  <p>Санкт-Петербург, ул. Партизанская 15, корп. 1, стр. 2</p>
-  <p>Телефон (WhatsApp): <a href="tel:+79215916739">+7 (921) 591-67-39</a></p>
-  <p>Telegram: <a href="https://t.me/RaulAminev" target="_blank">@RaulAminev</a></p>
-  <p>ВКонтакте: <a href="https://vk.com/vagrs.auto" target="_blank">@vagrs.auto</a></p>
-  <p>Режим работы: ежедневно с 10:00 до 20:00</p>
-  <a href="tel:+79215916739" class="call-btn">📞 Позвонить</a>
-</div>
+  <h2>Контакты и карта</h2>
+  <div id="map"></div>
+  <div class="contact-info">
+    <p>📍 Санкт-Петербург, ул. Партизанская 15, корп. 1, стр. 2</p>
+    <p>📞 <a href="tel:+79215916739">+7 (921) 591-67-39</a> (WhatsApp)</p>
+    <p>💬 Telegram: <a href="https://t.me/RaulAminev" target="_blank">@RaulAminev</a></p>
+    <p>📌 ВКонтакте: <a href="https://vk.com/vagrs.auto" target="_blank">@vagrs.auto</a></p>
+    <p>🕐 Ежедневно: 10:00 – 20:00</p>
+    <a href="tel:+79215916739" class="call-btn">Позвонить</a>
+  </div>
 </section>
 
 <section>
-   <h2>Отзывы клиентов</h2>
-    <div class="testimonial active">
-      <p>Всем, доброго дня! Обратился в данный сервис уже не первый раз! ... Огромное спасибо и респект!!! 🤝</p>
-      <div class="testimonial-author">Антон Петренко</div>
+  <h2>Отзывы клиентов</h2>
+  <div class="slider">
+    <div class="slider-track">
+      <div class="testimonial">
+        <p>Всем, доброго дня! Обратился в данный сервис уже не первый раз! ... Огромное спасибо и респект!!! 🤝</p>
+        <div class="testimonial-author">Антон Петренко</div>
+      </div>
+      <div class="testimonial">
+        <p>Всем советую. Механики знают что делают. Нашли и устранили в срок.</p>
+        <div class="testimonial-author">Дмитрий Дырин</div>
+      </div>
+      <div class="testimonial">
+        <p>Являюсь постоянным клиентом данного сервиса... Очень приятный ценник)</p>
+        <div class="testimonial-author">Роман Монахов</div>
+      </div>
+      <div class="testimonial">
+        <p>Отличный сервис! Сделали все, что просила... Спасибо от меня и мафынки ❤</p>
+        <div class="testimonial-author">Наталия Дмитриева</div>
+      </div>
     </div>
-    <div class="testimonial">
-      <p>Всем советую. Механики знают что делают. Нашли и устранили в срок.</p>
-      <div class="testimonial-author">Дмитрий Дырин</div>
-    </div>
-    <div class="testimonial">
-      <p>Являюсь постоянным клиентом данного сервиса... Очень приятный ценник)</p>
-      <div class="testimonial-author">Роман Монахов</div>
-    </div>
-    <div class="testimonial">
-      <p>Отличный сервис! Сделали все, что просила... Спасибо от меня и мафынки ❤</p>
-      <div class="testimonial-author">Наталия Дмитриева</div>
-    </div>
-    <div class="testimonial">
-      <p>Случайно попал к ребятам в сервис... Сервис 10 из 10. Всем рекомендую!</p>
-      <div class="testimonial-author">Иван Иванов</div>
-    </div>
-    <div class="testimonial">
-      <p>Приехал на этот сервис в первый раз... Спасибо! Твёрдая "5 с плюсом". Однозначно рекомендую.</p>
-      <div class="testimonial-author">Евгений Комиссаров</div>
-    </div>
-  </section>
+    <button class="slider-btn prev">‹</button>
+    <button class="slider-btn next">›</button>
+  </div>
+</section>
 
 <section>
-<h2>Обратная связь</h2>
-<form id="contactForm">
-<input type="text" name="name" placeholder="Ваше имя" required>
-<input type="tel" name="phone" placeholder="Телефон" required>
-<textarea name="message" rows="4" placeholder="Сообщение" required></textarea>
-<button type="submit">Отправить в Telegram</button>
-<p id="formResult"></p>
-</form>
+  <h2>Обратная связь</h2>
+  <form id="contactForm">
+    <input type="text" name="name" placeholder="Ваше имя" required>
+    <input type="tel" name="phone" placeholder="Телефон" required>
+    <textarea name="message" rows="4" placeholder="Сообщение" required></textarea>
+    <button type="submit">Отправить в Telegram</button>
+    <p id="formResult"></p>
+  </form>
 </section>
 
 <footer>
-<p>Знаем все слабые места Вашего автомобиля и устраняем не только поломку, но и причину ее возникновения!</p>
-<p>© VAG Автосервис RS, Санкт-Петербург</p>
+  <p>Знаем все слабые места Вашего автомобиля и устраняем не только поломку, но и причину ее возникновения!</p>
+  <p>© VAG Автосервис RS, Санкт-Петербург</p>
 </footer>
 
-<script src="style.js"></script>
-<script src="script.js"></script>
+<script>
+  // Яндекс карта
+  ymaps.ready(init);
+  function init() {
+    var map = new ymaps.Map("map", {
+      center: [59.932, 30.437],
+      zoom: 14
+    });
+    map.geoObjects.add(new ymaps.Placemark([59.932, 30.437], {
+      balloonContent: 'VAG Автосервис RS'
+    }));
+  }
+
+  // Анимация блоков при скролле
+  const animElems = document.querySelectorAll('.service-box, .price-box');
+  const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('show');}
+    });
+  }, {threshold:0.2});
+  animElems.forEach(el=>observer.observe(el));
+
+  // Слайдер отзывов
+  const track = document.querySelector('.slider-track');
+  const slides = document.querySelectorAll('.testimonial');
+  let index = 0;
+  function showSlide(i){
+    track.style.transform = `translateX(-${i*100}%)`;
+  }
+  document.querySelector('.next').addEventListener('click',()=>{
+    index=(index+1)%slides.length;showSlide(index);
+  });
+  document.querySelector('.prev').addEventListener('click',()=>{
+    index=(index-1+slides.length)%slides.length;showSlide(index);
+  });
+  setInterval(()=>{index=(index+1)%slides.length;showSlide(index);},5000);
+</script>
 </body>
 </html>
